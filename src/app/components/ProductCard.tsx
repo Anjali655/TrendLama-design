@@ -12,6 +12,8 @@ const ProductCard = ({ product }: { product: ProductType }) => {
         color: product.colors[0],
     });
 
+    const handleProductType = ({ type, value }: { type: "size" | "color", value: string }) => { };
+
     return (
         <div className="shadow-lg rounded-lg overflow-hidden">
             {/* IMAGE */}
