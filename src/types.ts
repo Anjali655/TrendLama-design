@@ -11,3 +11,11 @@ export type ProductType = {
 
 
 export type ProductsType = ProductType[];
+
+export type cartItemType = ProductType & {
+    quantity: number;
+    selectedSize: string;
+    selectedColor: string;
+}
+
+export type cartItemTypes = cartItemType[];

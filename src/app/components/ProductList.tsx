@@ -2,6 +2,8 @@ import { ProductsType } from "@/types";
 import React from "react";
 import Categories from "./Categories";
 import ProductCard from "./ProductCard";
+import Link from "next/link";
+import Filter from "./Filter";
 
 // TEMPORARY
 const products: ProductsType = [
@@ -45,8 +47,9 @@ const products: ProductsType = [
             "Lorem ipsum dolor sit amet consectetur adipisicing elit lorem ipsum dolor sit lorem ipsum dolor sit amet.",
         price: 79.9,
         sizes: ["m", "l", "xl"],
-        colors: ["black", "blue"],
+        colors: ["green", "black", "blue"],
         images: {
+            green: "/products/3gr.png",
             black: "/products/3b.png",
             blue: "/products/3bl.png",
         },
@@ -75,7 +78,7 @@ const products: ProductsType = [
             "Lorem ipsum dolor sit amet consectetur adipisicing elit lorem ipsum dolor sit.",
         price: 69.5,
         sizes: ["m", "l", "xl", "xxl"],
-        colors: ["gray", "yellow"],
+        colors: ["gray", "yellow", "red"],
         images: {
             gray: "/products/5bl.png",
             yellow: "/products/5o.png",
@@ -91,7 +94,7 @@ const products: ProductsType = [
             "Lorem ipsum dolor sit amet consectetur adipisicing elit lorem ipsum dolor.",
         price: 24.5,
         sizes: ["s", "m", "l", "xl"],
-        colors: ["black"],
+        colors: ["black", "white"],
         images: {
             black: "/products/6g.png",
             white: "/products/6w.png",
@@ -124,21 +127,28 @@ const products: ProductsType = [
         colors: ["blue", "white"],
         images: {
             blue: "/products/8b.png",
-            green: "/products/8gr.png",
+            white: "/products/8gr.png",
         },
     },
 ];
 
-const ProductList = () => {
+const ProductList = ({ category, params }: { category: string, params: "homepage" | "products" }) => {
     return (
         <div className="w-full">
             <Categories />
+            {params === "products" && <Filter />}
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-4 gap-12">
                 {products.map((product) => (
                     <ProductCard key={product.id} product={product} />
                 ))}
             </div>
-        </div>
+            <Link
+                className="flex justify-end mt-4 underline text-sm text-gray-600"
+                href={category ? `/products/?category=${category}` : "/products"}
+            >
+                View All Products
+            </Link>
+        </div >
     );
 };
 

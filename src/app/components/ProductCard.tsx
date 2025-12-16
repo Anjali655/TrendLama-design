@@ -12,7 +12,12 @@ const ProductCard = ({ product }: { product: ProductType }) => {
         color: product.colors[0],
     });
 
-    const handleProductType = ({ type, value }: { type: "size" | "color", value: string }) => { };
+    const handleProductType = ({ type, value }: { type: "size" | "color", value: string }) => {
+        setProductTypes((prev) => ({
+            ...prev,
+            [type]: value,
+        }));
+    };
 
     return (
         <div className="shadow-lg rounded-lg overflow-hidden">
@@ -20,7 +25,7 @@ const ProductCard = ({ product }: { product: ProductType }) => {
             <Link href={`/products/${product.id}`}>
                 <div className="relative aspect-[2/3]">
                     <Image
-                        src={product.images[product.colors[0]]}
+                        src={product.images[productTypes.color]}
                         alt={product.name}
                         fill
                         className="object-cover hover:scale-105 transition-transform duration-300"
@@ -40,6 +45,9 @@ const ProductCard = ({ product }: { product: ProductType }) => {
                             name="size"
                             id="size"
                             className="ring ring-gray-300 rounded-md px-2 py-1"
+                            onChange={(e) =>
+                                handleProductType({ type: "size", value: e.target.value })
+                            }
                         >
                             {product.sizes.map((size) => (
                                 <option key={size} value={size}>
@@ -53,9 +61,15 @@ const ProductCard = ({ product }: { product: ProductType }) => {
                         <span className="text-gray-500">Color</span>
                         <div className="flex items-center gap-2">
                             {product.colors.map((color, index) => (
-                                <div key={`${color}-${index}`}>
-                                    <div className="w-[14px] h-[14px] rounded-full"
-                                        style={{ backgroundColor: color }}></div>
+                                <div
+                                    className={`cursor-pointer border-1 ${productTypes.color === color ? "border-gray-400" : "border-gray-200"} rounded-full p-[2px]`}
+                                    key={`${color}-${index}`}
+                                    onClick={() => handleProductType({ type: "color", value: color })}
+                                >
+                                    <div
+                                        className="w-[14px] h-[14px] rounded-full"
+                                        style={{ backgroundColor: color }}
+                                    ></div>
                                 </div>
                             ))}
                         </div>
